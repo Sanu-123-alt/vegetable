@@ -1,0 +1,215 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    
+
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">AdminHub</div>
+        <a href="new"><span>Dashboard</span></a>
+        <a href="bob" ><span>Add Vegetable</span></a>
+        <a href="veg_table" ><span>view data</span></a> 
+        <a href="carbook" ><span>Car Booking</span></a>
+        <a href="userdata" ><span>Users</span></a>
+        <a href="#" class="nav-link" data-section="logout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+
+    <!-- Top Navbar -->
+    <nav class="navbar">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1" id="page-title">Dashboard</span>
+            <div class="d-flex align-items-center">
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-2"></i>Admin
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
+                        <li><a class="dropdown-item" href="#" data-action="profile">Profile</a></li>
+                        <li><a class="dropdown-item" href="#" data-action="settings">Settings</a></li>
+                        <li><a class="dropdown-item" href="#" data-action="logout">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+{% block content %}
+        <div class="container-fluid">
+            <!-- Dashboard Section -->
+            <div class="section" id="dashboard-section">
+                <div class="row">
+                    <!-- Stats Cards -->
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Total Users</h5>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="card-title" id="total-users">1,234</h2>
+                                <p class="text-muted">+5% from last month</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Revenue</h5>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="card-title" id="revenue">$12,345</h2>
+                                <p class="text-muted">+8% from last month</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Active Sessions</h5>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="card-title" id="sessions">567</h2>
+                                <p class="text-muted">+3% from last month</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Recent Users</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="user-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-id="1">
+                                        <td>1</td>
+                                        <td>John Doe</td>
+                                        <td>john@example.com</td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary edit-user"><i class="fas fa-edit"></i></button>
+                                            <button class="btn btn-sm btn-danger delete-user"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr data-id="2">
+                                        <td>2</td>
+                                        <td>Jane Smith</td>
+                                        <td>jane@example.com</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary edit-user"><i class="fas fa-edit"></i></button>
+                                            <button class="btn btn-sm btn-danger delete-user"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+{% endblock %}
+
+            <!-- Other Sections (Placeholder) -->
+            <div class="section d-none" id="users-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Users Management</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Users management functionality will be implemented here.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section d-none" id="analytics-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Analytics</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Analytics charts and data will be displayed here.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section d-none" id="settings-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Settings</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Settings configuration will be implemented here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div class="modal fade" id="editUserModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-user-form">
+                        <input type="hidden" id="user-id">
+                        <div class="mb-3">
+                            <label for="user-name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="user-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="user-email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="user-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="user-status" class="form-label">Status</label>
+                            <select class="form-select" id="user-status">
+                                <option value="Active">Active</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="save-user">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

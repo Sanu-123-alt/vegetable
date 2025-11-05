@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f5f7fa;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+    }
+
+    /* Card */
+    .form-box {
+      background: #fff;
+      border-radius: 15px;
+      padding: 40px 35px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      animation: slideIn 0.8s ease;
+    }
+
+    .form-box h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    /* Fields */
+    .field {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px 12px;
+      border: 1.5px solid #ddd;
+      border-radius: 10px;
+      outline: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .field input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 6px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Floating labels */
+    .field label {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+      font-size: 14px;
+      transition: 0.3s;
+      background: #fff;
+      padding: 0 5px;
+      pointer-events: none;
+    }
+
+    .field input:focus ~ label,
+    .field input:valid ~ label {
+      top: -8px;
+      font-size: 12px;
+      color: #667eea;
+    }
+
+    /* Button */
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Login text */
+    .login-text {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .login-text a {
+      color: #667eea;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .login-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-box">
+      <h2>Create Account</h2>
+      <form action="{% url 'user_save' %}" method="POST">
+        {% csrf_token %}
+        <div class="field">
+          <input type="text" name="name" required>
+          <label>Full Name</label>
+        </div>
+        <div class="field">
+          <input type="email" name="email" required>
+          <label>Email Address</label>
+        </div>
+        <div class="field">
+          <input type="text" name="phone" required>
+          <label>Phone Number</label>
+        </div>
+        <div class="field">
+          <input type="password" name="password" required>
+          <label>Password</label>
+        </div>
+        <button type="submit" class="btn">Register</button>
+        <p class="login-text">Already have an account? <a href="{% url 'user_log' %}">Login</a></p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

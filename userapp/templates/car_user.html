@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Rental System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-lg">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3 text-warning" href="#">🚗 CarRental</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero-section d-flex align-items-center justify-content-center text-center text-white">
+  <div data-aos="fade-up">
+    <h1 class="display-3 fw-bold mb-3">Find Your Perfect Ride</h1>
+    <p class="lead mb-4">Luxury • Comfort • Affordable</p>
+    <a href="#cars" class="btn btn-gradient btn-lg">Explore Cars</a>
+  </div>
+</header>
+
+<!-- Cars Section -->
+<section id="cars" class="container py-5">
+  <h2 class="text-center mb-5 fw-bold">Available Cars</h2>
+  <div class="row g-4">
+    {% for i in cdata %}
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+      <div class="car-card shadow-lg">
+        <div class="car-image">
+          <img src="{{i.car_image.url}}" alt="">
+        </div>
+        <div class="car-info p-3 text-center">
+          <h5 class="fw-bold">{{ i.car }}</h5>
+          <p class="text-muted">📍 {{ i.location }}</p>
+          <p><strong>From:</strong> {{ i.pickup }} <br> <strong>To:</strong> {{ i.dropoff }}</p>
+          <p class="fw-bold text-success">Driver: {{ i.driver }}</p>
+          <button class="btn btn-gradient w-100">Book Now</button>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <p class="text-center">No cars available right now.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+  <p>&copy; 2025 CarRental | All Rights Reserved</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 1000, once: true });
+</script>
+</body>
+</html>

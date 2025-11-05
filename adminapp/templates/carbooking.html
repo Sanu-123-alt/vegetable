@@ -1,0 +1,66 @@
+{% extends 'cardashboard.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Rental Form</title>
+  <link rel="stylesheet" href="{% static 'book.css' %}">
+</head>
+<body>
+
+<div class="container">
+  <h2>Car Rental Form</h2>
+  
+  <form action ="{% url 'car_save' %}" method="POST" enctype="multipart/form-data" >
+    {% csrf_token %}   
+    
+    <label for="fullname">Full Name</label>
+    <input type="text" id="fullname" name="fullname" placeholder="Enter your name" required>
+    
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+    
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+    
+    <label for="car">Select Car</label>
+    <select id="car" name="car" required>
+      <option value="">-- Choose a Car --</option>
+      <option value="suv">SUV</option>
+      <option value="sedan">Sedan</option>
+      <option value="hatchback">Hatchback</option>
+      <option value="luxury">Luxury</option>
+    </select>
+    
+    <label for="driver">Driver Preference</label>
+    <select id="driver" name="driver" required>
+      <option value="">-- Select Option --</option>
+      <option value="self">Self Drive</option>
+      <option value="with-driver">With Driver</option>
+    </select>
+    
+    <label for="pickup">Pickup Date</label>
+    <input type="date" id="pickup" name="pickup" required>
+    
+    <label for="dropoff">Drop-off Date</label>
+    <input type="date" id="dropoff" name="dropoff" required>
+    
+    <label for="location">Pickup Location</label>
+    <input type="text" id="location" name="location" placeholder="Enter pickup location" required>
+    
+    <label for="car_image">Car Image</label>
+    <input type="file" id="car_image" name="car_image"  required>
+    
+    <button type="submit">Book Now</button>
+  </form>
+  
+  <p id="message"></p>
+</div>
+
+<script src="{% static 'scriptbook.js' %}"></script>
+</body>
+</html>
+{% endblock %}

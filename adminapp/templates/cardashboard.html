@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Rental Dashboard</title>
+  <link rel="stylesheet" href="{% static 'stylescar.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- For charts -->
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🚗 CarRental</h2>
+    <div class="sidebar-menu">
+      <span class="sidebar-item "><a href="car">🏠 Dashboard</span></a>
+      <span class="sidebar-item"><a href="carbook">📋 Booking</span></a>
+      <span class="sidebar-item"><a href="car_table">📋 View data</span></a>
+      <span class="sidebar-item">🚘 Cars</span>
+      <span class="sidebar-item">👤 Customers</span>
+      <span class="sidebar-item">⚙️ Settings</span>
+    </div>
+  </aside>
+
+  {% block content %}
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <h1>Dashboard</h1>
+      <div class="user-info">
+        <span>Hello, Admin</span>
+        <img src="https://i.pravatar.cc/40" alt="User">
+      </div>
+    </header>
+
+    <!-- Cards -->
+    <section class="cards">
+      <div class="card">
+        <h3>Total Bookings</h3>
+        <p id="totalBookings">120</p>
+      </div>
+      <div class="card">
+        <h3>Available Cars</h3>
+        <p id="availableCars">35</p>
+      </div>
+      <div class="card">
+        <h3>Active Customers</h3>
+        <p id="activeCustomers">80</p>
+      </div>
+      <div class="card">
+        <h3>Revenue</h3>
+        <p id="revenue">$25,000</p>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts">
+      <div class="chart-card">
+        <h3>Bookings Trend</h3>
+        <canvas id="bookingChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Car Type Distribution</h3>
+        <canvas id="carChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Recent Bookings -->
+    <section class="table-section">
+      <h3>Recent Bookings</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Car</th>
+            <th>Pickup</th>
+            <th>Drop-off</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="bookingTable">
+          <tr>
+            <td>#1001</td>
+            <td>John Doe</td>
+            <td>SUV</td>
+            <td>2025-08-22</td>
+            <td>2025-08-25</td>
+            <td><span class="status confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td>#1002</td>
+            <td>Jane Smith</td>
+            <td>Sedan</td>
+            <td>2025-08-20</td>
+            <td>2025-08-23</td>
+            <td><span class="status pending">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  {% endblock %}
+</div>
+
+<script src="{% static 'scriptcar.js' %}"></script>
+</body>
+</html>
